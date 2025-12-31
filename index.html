@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Minhajul 'Abidin - Islamic Edition (Calibri Style)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #047857; /* Emerald 700 */
+            --primary-light: #d1fae5; /* Emerald 100 */
+            --secondary: #b45309; /* Amber 700 */
+            --bg-main: #f8fafc; /* Slate 50 */
+            --text-main: #334155; /* Slate 700 */
+        }
+        
+        body { 
+            font-family: 'Calibri', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Typography overrides */
+        h1, h2, h3, h4, h5 { 
+            font-family: 'Calibri', 'Segoe UI', sans-serif; 
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .arabic-text { 
+            font-family: 'Amiri', serif; 
+            direction: rtl; 
+            line-height: 2.2; 
+            font-size: 1.4rem; 
+            color: var(--primary); 
+        }
+
+        /* Sidebar Pattern */
+        .islamic-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(#065f46 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #059669; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #047857; }
+
+        /* Navigation */
+        .nav-item { 
+            transition: all 0.2s ease; 
+            border-left: 4px solid transparent;
+        }
+        .nav-item:hover { 
+            background-color: rgba(255,255,255,0.1); 
+        }
+        .active-nav { 
+            background-color: rgba(255,255,255,0.15); 
+            border-left: 4px solid #fbbf24; 
+            color: #fbbf24; 
+            font-weight: 600;
+        }
+
+        /* Cards & Elements */
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .quiz-option { 
+            transition: all 0.2s; 
+            cursor: pointer; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 8px;
+        }
+        .quiz-option:hover { 
+            background-color: #f0fdf4; 
+            border-color: var(--primary); 
+        }
+        .quiz-selected { 
+            background-color: #ecfdf5; 
+            border-color: var(--primary); 
+            font-weight: 600;
+        }
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+
+        .list-check li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        /* Infographic Styles */
+        .step-connector {
+            position: absolute;
+            top: 2rem;
+            bottom: -2rem;
+            left: 1.5rem;
+            width: 4px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        .last-step .step-connector { display: none; }
+        .step-circle {
+            z-index: 10;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden text-slate-800">
+
+    <!-- Sidebar -->
+    <aside class="w-72 islamic-pattern text-white flex-shrink-0 hidden md:flex flex-col shadow-2xl z-20" id="sidebar">
+        <div class="p-6 border-b border-emerald-800/50 flex flex-col items-center text-center bg-black/10 backdrop-blur-sm">
+            <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-3 border-2 border-yellow-400">
+                <i class="fa-solid fa-book-open-reader text-3xl text-yellow-400"></i>
+            </div>
+            <h1 class="font-bold text-xl tracking-wide">MINHAJUL 'ABIDIN</h1>
+            <p class="text-xs text-emerald-200 mt-1 opacity-80">Learning Management System</p>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4 px-2">
+            <ul class="space-y-1 text-sm">
+                <li><button onclick="renderContent('intro')" class="w-full text-left px-4 py-3 rounded nav-item active-nav" id="nav-intro"><i class="fa-solid fa-circle-info w-6 text-center mr-2"></i> Tentang Kitab</button></li>
+                <li><button onclick="renderContent('bio')" class="w-full text-left px-4 py-3 rounded nav-item" id="nav-bio"><i class="fa-solid fa-user-graduate w-6 text-center mr-2"></i> Biografi Penulis</button></li>
+                <!-- Menu Baru: Infografis -->
+                <li><button onclick="renderContent('infographic')" class="w-full text-left px-4 py-3 rounded nav-item text-yellow-100 hover:text-yellow-300" id="nav-infographic"><i class="fa-solid fa-project-diagram w-6 text-center mr-2"></i> Infografis Perjalanan</button></li>
+                
+                <li class="px-4 py-3 mt-2">
+                    <span class="text-xs font-bold text-yellow-400 uppercase tracking-wider opacity-80">7 Tanjakan (Aqabah)</span>
+                </li>
+                
+                <li><button onclick="renderContent('aqabah1')" class="w-full text-left px-4 py-2.5 rounded nav-item" id="nav-aqabah1"><span class="bg-emerald-800 w-5 h-5 inline-flex items-center justify-center rounded text-xs mr-2">1</span> Ilmu & Makrifat</button></li>
+                <li><button onclick="renderContent('aqabah2')" class="w-full text-left px-4 py-2.5 rounded nav-item" id="nav-aqabah2"><span class="bg-emerald-800 w-5 h-5 inline-flex items-center justify-center rounded text-xs mr-2">2</span> Tobat (At-Taubah)</button></li>
+                <li><button onclick="renderContent('aqabah3')" class="w-full text-left px-4 py-2.5 rounded nav-item" id="nav-aqabah3"><span class="bg-emerald-800 w-5 h-5 inline-flex items-center justify-center rounded text-xs mr-2">3</span> Awa'iq (Penghalang)</button></li>
+                <li><button onclick="renderContent('aqabah4')" class="w-full text-left px-4 py-2.5 rounded nav-item" id="nav-aqabah4"><span class="bg-emerald-800 w-5 h-5 inline-flex items-center justify-center rounded text-xs mr-2">4</span> Awaridh (Kendala)</button></li>
+                <li><button onclick="renderContent('aqabah5')" class="w-full text-left px-4 py-2.5 rounded nav-item" id="nav-aqabah5"><span class="bg-emerald-800 w-5 h-5 inline-flex items-center justify-center rounded text-xs mr-2">5</span> Bawa'its (Pendorong)</button></li>
+                <li><button onclick="renderContent('aqabah6')" class="w-full text-left px-4 py-2.5 rounded nav-item" id="nav-aqabah6"><span class="bg-emerald-800 w-5 h-5 inline-flex items-center justify-center rounded text-xs mr-2">6</span> Qawadih (Perusak)</button></li>
+                <li><button onclick="renderContent('aqabah7')" class="w-full text-left px-4 py-2.5 rounded nav-item" id="nav-aqabah7"><span class="bg-emerald-800 w-5 h-5 inline-flex items-center justify-center rounded text-xs mr-2">7</span> Puji & Syukur</button></li>
+
+                <li class="px-4 py-3 mt-2">
+                    <span class="text-xs font-bold text-yellow-400 uppercase tracking-wider opacity-80">Evaluasi</span>
+                </li>
+                <li><button onclick="renderQuiz()" class="w-full text-left px-4 py-3 rounded nav-item text-yellow-100 hover:text-yellow-300" id="nav-quiz"><i class="fa-solid fa-pen-to-square w-6 text-center mr-2"></i> Ujian Akhir (50 Soal)</button></li>
+            </ul>
+        </nav>
+
+        <div class="p-4 bg-black/20 border-t border-emerald-800/50 text-[11px] text-center text-emerald-100">
+            <p class="mb-1">Developed by Eka Rahmat Hidayat</p>
+            <p class="font-mono text-yellow-400">0857-10000-292 | @ngopi.hijrah</p>
+        </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden backdrop-blur-sm"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden relative w-full bg-slate-50">
+        <!-- Topbar -->
+        <header class="bg-white border-b border-slate-200 p-4 flex justify-between items-center shadow-sm z-10 sticky top-0">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="md:hidden text-emerald-800 hover:bg-emerald-50 p-2 rounded-lg transition">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <div>
+                    <h2 id="page-title" class="text-2xl font-bold text-slate-800 tracking-tight">Dashboard</h2>
+                    <p class="text-xs text-slate-500 hidden sm:block">Modul Pembelajaran Interaktif</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-sm font-medium text-slate-600 hidden sm:block">Peserta Didik</span>
+                <div class="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center border border-emerald-200">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <div id="main-content" class="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth pb-20">
+            <!-- Dynamic Content -->
+        </div>
+    </main>
+
+    <script>
+        // --- DATABASE KONTEN ---
+        const contentDB = {
+            intro: {
+                title: "Mukaddimah: Tentang Kitab",
+                html: `
+                <div class="max-w-5xl mx-auto fade-in space-y-6">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-gradient-to-r from-emerald-700 to-teal-600 p-8 text-white">
+                            <h2 class="text-3xl font-bold mb-2">Minhajul 'Abidin ila Jannati Rabbil 'Alamin</h2>
+                            <p class="text-emerald-100 text-lg font-light">"Jalan Para Ahli Ibadah Menuju Surga Tuhan Semesta Alam"</p>
+                        </div>
+                        <div class="p-8">
+                            <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                                Kitab ini adalah <strong>wasiat terakhir</strong> dari <em>Hujjatul Islam</em> Imam Al-Ghazali. Berbeda dengan karya monumentalnya <em>Ihya' Ulumuddin</em> yang sangat ensiklopedis, kitab ini disusun dengan sistematika yang sangat rapi, ringkas, dan praktis (amaliyah). Al-Ghazali mengumpamakan perjalanan menuju Allah sebagai pendakian yang terjal dengan <strong>7 Aqabah (Tanjakan/Rintangan)</strong> yang harus dilalui satu per satu.
+                            </p>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mt-8">
+                                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                                    <h3 class="font-bold text-emerald-800 mb-3 border-b pb-2 border-emerald-200"><i class="fa-solid fa-feather mr-2"></i>Karakteristik Kitab</h3>
+                                    <ul class="space-y-2 text-slate-700 text-sm list-check list-none pl-0">
+                                        <li>Disusun di akhir hayat penulis (puncak kematangan ruhani).</li>
+                                        <li>Fokus pada metode praktis tazkiyatun nafs (penyucian jiwa).</li>
+                                        <li>Sistematika berurutan (seperti kurikulum), tidak bisa diloncati.</li>
+                                        <li>Bahasa yang menyentuh hati dan penuh metafora.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-amber-50 p-6 rounded-lg border border-amber-200">
+                                    <h3 class="font-bold text-amber-800 mb-3 border-b pb-2 border-amber-200"><i class="fa-solid fa-quote-left mr-2"></i>Testimoni Ulama</h3>
+                                    <p class="italic text-slate-700 text-sm mb-3">
+                                        "Kitab ini adalah perasan murni (khulashah) dari ilmu tasawuf dan fiqih, menjadi pelita bagi mereka yang menempuh jalan akhirat di tengah kegelapan fitnah dunia."
+                                    </p>
+                                    <p class="text-xs font-bold text-right text-amber-700">- Al-Habib Abdullah bin Alwi Al-Haddad</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `
+            },
+            bio: {
+                title: "Biografi: Imam Al-Ghazali",
+                html: `
+                <div class="max-w-4xl mx-auto fade-in">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+                        <div class="relative border-l-2 border-emerald-200 ml-3 md:ml-6 space-y-10 pl-8 py-4">
+                            <div class="relative">
+                                <span class="absolute -left-[41px] top-0 bg-emerald-600 h-10 w-10 rounded-full flex items-center justify-center text-white border-4 border-white shadow-sm text-sm font-bold">450</span>
+                                <h3 class="font-bold text-lg text-slate-800">Kelahiran (450 H / 1058 M)</h3>
+                                <p class="text-slate-600">Lahir di Tush, Khurasan (Iran). Nama lengkap: Abu Hamid Muhammad bin Muhammad Al-Ghazali. Tumbuh sebagai yatim dalam asuhan sufi yang saleh.</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[41px] top-0 bg-teal-500 h-10 w-10 rounded-full flex items-center justify-center text-white border-4 border-white shadow-sm"><i class="fa-solid fa-book"></i></span>
+                                <h3 class="font-bold text-lg text-slate-800">Masa Belajar</h3>
+                                <p class="text-slate-600">Berguru di Jurjan dan Naisabur pada Imam Al-Haramain Al-Juwayni. Menguasai Fiqih, Ushul, Mantiq, dan Kalam hingga menjadi murid paling cemerlang.</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[41px] top-0 bg-amber-500 h-10 w-10 rounded-full flex items-center justify-center text-white border-4 border-white shadow-sm"><i class="fa-solid fa-crown"></i></span>
+                                <h3 class="font-bold text-lg text-slate-800">Puncak Karir (484 H)</h3>
+                                <p class="text-slate-600">Diundang Wazir Nizam al-Mulk ke Baghdad. Diangkat menjadi Rektor Madrasah Nizamiyah. Menjadi rujukan intelektual tertinggi dunia Islam.</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[41px] top-0 bg-red-500 h-10 w-10 rounded-full flex items-center justify-center text-white border-4 border-white shadow-sm"><i class="fa-solid fa-heart-crack"></i></span>
+                                <h3 class="font-bold text-lg text-slate-800">Krisis Spiritual (488 H)</h3>
+                                <p class="text-slate-600">Mengalami pergolakan batin (skepsis). Merasa ilmunya kurang ikhlas. Meninggalkan jabatan dan harta, memilih jalan Uzlah (mengasingkan diri).</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[41px] top-0 bg-emerald-700 h-10 w-10 rounded-full flex items-center justify-center text-white border-4 border-white shadow-sm"><i class="fa-solid fa-kaaba"></i></span>
+                                <h3 class="font-bold text-lg text-slate-800">Periode Uzlah (11 Tahun)</h3>
+                                <p class="text-slate-600">Mengembara ke Damaskus, Palestina, dan Makkah. Menulis <em>Ihya' Ulumuddin</em>. Membersihkan hati dari penyakit duniawi.</p>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute -left-[41px] top-0 bg-slate-700 h-10 w-10 rounded-full flex items-center justify-center text-white border-4 border-white shadow-sm"><i class="fa-solid fa-pen-nib"></i></span>
+                                <h3 class="font-bold text-lg text-slate-800">Wafat (505 H / 1111 M)</h3>
+                                <p class="text-slate-600">Kembali ke Tush, mendirikan madrasah sufi. Menulis <em>Minhajul 'Abidin</em>. Wafat pada Senin pagi setelah shalat subuh sambil memeluk kain kafannya.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `
+            },
+            infographic: {
+                title: "Infografis: Peta Jalan Menuju Allah",
+                html: `
+                <div class="max-w-3xl mx-auto fade-in py-6">
+                    <div class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-800 p-6 text-white text-center">
+                            <h2 class="text-2xl font-bold mb-2">7 Tanjakan (Aqabah)</h2>
+                            <p class="text-emerald-200 text-sm">Jalan Terjal Menuju Surga-Nya</p>
+                        </div>
+                        <div class="p-8 relative">
+                            <!-- Step 1 -->
+                            <div class="flex gap-6 mb-8 relative">
+                                <div class="step-connector"></div>
+                                <div class="step-circle flex-shrink-0 w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-lg border-4 border-white shadow">1</div>
+                                <div class="flex-1 bg-emerald-50 p-5 rounded-lg border-l-4 border-emerald-500 shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-emerald-800 text-lg mb-1">Aqabah Ilmu</h3>
+                                    <p class="text-slate-600 text-sm">Langkah pertama adalah mengetahui. Tanpa ilmu, ibadah sia-sia dan bisa sesat. Kita harus tahu siapa yang disembah (Tauhid) dan cara menyembah (Fiqih).</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="flex gap-6 mb-8 relative">
+                                <div class="step-connector"></div>
+                                <div class="step-circle flex-shrink-0 w-12 h-12 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold text-lg border-4 border-white shadow">2</div>
+                                <div class="flex-1 bg-teal-50 p-5 rounded-lg border-l-4 border-teal-500 shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-teal-800 text-lg mb-1">Aqabah Tobat</h3>
+                                    <p class="text-slate-600 text-sm">Membersihkan beban dosa di punggung agar ringan mendaki. Syaratnya: Menyesal, Berhenti, dan Bertekad tidak mengulang.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="flex gap-6 mb-8 relative">
+                                <div class="step-connector"></div>
+                                <div class="step-circle flex-shrink-0 w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center text-white font-bold text-lg border-4 border-white shadow">3</div>
+                                <div class="flex-1 bg-amber-50 p-5 rounded-lg border-l-4 border-amber-500 shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-amber-800 text-lg mb-1">Aqabah Awa'iq (Penghalang)</h3>
+                                    <p class="text-slate-600 text-sm">Menyingkirkan 4 musuh yang menghadang: Dunia (Zuhud), Makhluk (Uzlah), Setan (Perang), dan Nafsu (Qahr/Kekang).</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="flex gap-6 mb-8 relative">
+                                <div class="step-connector"></div>
+                                <div class="step-circle flex-shrink-0 w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white font-bold text-lg border-4 border-white shadow">4</div>
+                                <div class="flex-1 bg-red-50 p-5 rounded-lg border-l-4 border-red-500 shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-red-800 text-lg mb-1">Aqabah Awaridh (Kendala)</h3>
+                                    <p class="text-slate-600 text-sm">Mengatasi masalah tak terduga: Rezeki (Tawakal), Kekhawatiran (Tafwidh), Takdir (Ridha), dan Musibah (Sabar).</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 5 -->
+                            <div class="flex gap-6 mb-8 relative">
+                                <div class="step-connector"></div>
+                                <div class="step-circle flex-shrink-0 w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-lg border-4 border-white shadow">5</div>
+                                <div class="flex-1 bg-indigo-50 p-5 rounded-lg border-l-4 border-indigo-500 shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-indigo-800 text-lg mb-1">Aqabah Bawa'its (Pendorong)</h3>
+                                    <p class="text-slate-600 text-sm">Bahan bakar agar tidak malas atau putus asa: Khauf (Takut Siksa) dan Raja' (Harap Rahmat). Keduanya harus seimbang.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 6 -->
+                            <div class="flex gap-6 mb-8 relative">
+                                <div class="step-connector"></div>
+                                <div class="step-circle flex-shrink-0 w-12 h-12 bg-rose-600 rounded-full flex items-center justify-center text-white font-bold text-lg border-4 border-white shadow">6</div>
+                                <div class="flex-1 bg-rose-50 p-5 rounded-lg border-l-4 border-rose-500 shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-rose-800 text-lg mb-1">Aqabah Qawadih (Perusak)</h3>
+                                    <p class="text-slate-600 text-sm">Menjaga kualitas amal dari virus mematikan: Riya' (Pamer) dilawan dengan Ikhlas, dan 'Ujub (Bangga Diri) dilawan dengan Dzikrul Minnah.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 7 -->
+                            <div class="flex gap-6 mb-0 relative last-step">
+                                <div class="step-circle flex-shrink-0 w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg border-4 border-white shadow"><i class="fa-solid fa-flag-checkered"></i></div>
+                                <div class="flex-1 bg-green-50 p-5 rounded-lg border-l-4 border-green-500 shadow-sm hover:shadow-md transition">
+                                    <h3 class="font-bold text-green-800 text-lg mb-1">Aqabah Puji & Syukur</h3>
+                                    <p class="text-slate-600 text-sm">Puncak perjalanan. Menyadari semua keberhasilan adalah taufiq Allah. Bersyukur untuk mengikat nikmat yang ada dan mengundang nikmat yang belum ada.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `
+            },
+            aqabah1: {
+                title: "Aqabah 1: Ilmu & Makrifat",
+                desc: `
+                <p class="mb-4 text-justify">
+                    Aqabah pertama yang wajib didaki oleh seorang salik (penempuh jalan ibadah) adalah <strong>Ilmu dan Makrifat</strong>. Imam Al-Ghazali menegaskan bahwa ibadah tanpa ilmu bagaikan debu yang beterbangan; lelahnya didapat namun pahalanya tidak dicatat. Ilmu di sini berfungsi sebagai "peta jalan" dan "lentera" yang menerangi mana jalan yang benar dan mana jurang kesesatan. Tanpa ilmu, seseorang mungkin mengira sedang beribadah, padahal ia sedang melakukan bid'ah atau bahkan syirik yang dibenci Allah. Oleh karena itu, menuntut ilmu agama yang fardhu 'ain (seperti Tauhid dan Fiqih dasar) adalah langkah absolut pertama sebelum melangkah ke tahap selanjutnya.
+                </p>
+                <p class="text-justify">
+                    Secara spesifik, ilmu yang dimaksud mencakup tiga aspek utama: <strong>Ilmu Tauhid</strong> untuk mengenal Zat yang disembah (agar tidak salah menyembah atau menyerupakan Allah dengan makhluk), <strong>Ilmu Fiqih</strong> untuk mengetahui tata cara ibadah yang sah sesuai syariat (syarat, rukun, dan pembatal), serta <strong>Ilmu Tasawuf/Hati</strong> untuk mengetahui penyakit hati seperti riya dan ujub yang bisa menghanguskan pahala. Al-Ghazali menekankan bahwa "Ilmu adalah imam (pemimpin) amal", yang berarti amal perbuatan harus selalu mengikuti tuntunan ilmu agar diterima di sisi Allah SWT.
+                </p>`,
+                quotes: [
+                    {a: "العِلْمُ إِمَامُ العَمَلِ", t: "Ilmu adalah pemimpin amal, dan amal adalah pengikutnya."},
+                    {a: "لَا تَصِحُّ العِبَادَةُ إِلَّا بِالعِلْمِ", t: "Tidak sah ibadah itu melainkan dengan ilmu."},
+                    {a: "أَوَّلُ التَّكْلِيفِ المَعْرِفَةُ", t: "Kewajiban pertama seorang hamba adalah mengenal Tuhannya (Makrifat)."},
+                    {a: "العَامِلُ عَلَى جَهْلٍ كَالسَّائِرِ عَلَى غَيْرِ طَرِيقٍ", t: "Orang beramal tanpa ilmu seperti berjalan bukan di jalan yang benar."},
+                    {a: "طَلَبُ الْعِلْمِ أَوْجَبُ مِنَ النَّوَافِلِ", t: "Menuntut ilmu (fardhu ain) lebih wajib daripada ibadah sunnah."},
+                    {a: "العِلْمُ بِلَا عَمَلٍ جُنُونٌ", t: "Ilmu tanpa amal adalah gila, dan amal tanpa ilmu adalah sia-sia."},
+                    {a: "آفَةُ العِلْمِ النِّسْيَانُ", t: "Bencana ilmu adalah lupa."},
+                    {a: "مَنْ ازْدَادَ عِلْمًا وَلَمْ يَزْدَدْ هُدًى", t: "Barangsiapa bertambah ilmu tapi tidak bertambah hidayah, ia kian jauh dari Allah."},
+                    {a: "زَكَاةُ العِلْمِ تَعْلِيمُهُ", t: "Zakatnya ilmu adalah mengajarkannya."},
+                    {a: "إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ", t: "Hanya ulama yang benar-benar takut kepada Allah."},
+                    {a: "العِلْمُ نُورٌ يَقْذِفُهُ اللهُ فِي القَلْبِ", t: "Ilmu itu cahaya yang Allah masukkan ke hati."},
+                    {a: "عِلْمُ التَّوْحِيدِ حِصْنُ الإِيمَانِ", t: "Ilmu tauhid adalah benteng iman."},
+                    {a: "عِلْمُ السِّرِّ فَرْضُ عَيْنٍ", t: "Mengetahui penyakit hati adalah fardhu ain."},
+                    {a: "مَا لَا يَتِمُّ الوَاجِبُ إِلَّا بِهِ فَهُوَ وَاجِبٌ", t: "Sesuatu yang tanpanya kewajiban tak sempurna, maka mempelajarinya wajib."},
+                    {a: "العِلْمُ يُحْرَسُكَ وَأَنْتَ تَحْرُسُ المَالَ", t: "Ilmu menjagamu, sedangkan harta kau yang menjaganya."},
+                    {a: "هَلَكَ خُزَّانُ الْأَمْوَالِ وَبَقِيَ الْعُلَمَاءُ", t: "Penimbun harta binasa, ulama abadi."},
+                    {a: "لَا يُنَالُ العِلْمُ بِرَاحَةِ الجِسْمِ", t: "Ilmu tak didapat dengan tubuh santai."},
+                    {a: "اِعْمَلْ بِمَا عَلِمْتَ", t: "Amalkan apa yang kau tahu."},
+                    {a: "خَيْرُ العِلْمِ مَا نَفَعَ", t: "Sebaik-baik ilmu adalah yang bermanfaat."},
+                    {a: "نِيَّةُ المُتَعَلِّمِ أَبْلَغُ مِنْ عَمَلِهِ", t: "Niat penuntut ilmu lebih penting dari usahanya."}
+                ],
+                dalil: [
+                    {src: "QS. Muhammad: 19", txt: "فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ", tr: "Maka ketahuilah (berilmu-lah), bahwa tidak ada Tuhan selain Allah."},
+                    {src: "QS. Fatir: 28", txt: "إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ", tr: "Sesungguhnya yang takut kepada Allah di antara hamba-hamba-Nya, hanyalah ulama."},
+                    {src: "Hadits", txt: "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ", tr: "Menuntut ilmu itu wajib bagi setiap muslim."},
+                    {src: "Hadits", txt: "مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ", tr: "Barangsiapa yang Allah kehendaki kebaikan, Allah pahamkan dia dalam agama."},
+                    {src: "Atsar Ali bin Abi Thalib", txt: "العلم خير من المال", tr: "Ilmu lebih baik daripada harta."}
+                ],
+                enrich: [
+                    {t: "Efek Dunning-Kruger", d: "Orang tanpa ilmu cenderung melebih-lebihkan kompetensi mereka (merasa ibadahnya sudah benar padahal salah)."},
+                    {t: "Neuroplastisitas", d: "Belajar ilmu agama secara fisik mengubah struktur otak, memperkuat jalur saraf untuk kontrol diri."},
+                    {t: "Kognisi & Emosi", d: "Pengetahuan yang benar tentang Tuhan (Makrifat) mengurangi kecemasan eksistensial."},
+                    {t: "Metakognisi", d: "Ilmu memungkinkan seseorang mengevaluasi kualitas ibadahnya sendiri (berpikir tentang berpikir)."},
+                    {t: "Bias Konfirmasi", d: "Tanpa ilmu dasar, seseorang cenderung mencari pembenaran atas praktik ibadah yang salah."}
+                ]
+            },
+            aqabah2: {
+                title: "Aqabah 2: Tobat (At-Taubah)",
+                desc: `
+                <p class="mb-4 text-justify">
+                    Setelah seorang hamba memiliki ilmu, ia akan menyadari betapa banyaknya kekurangan dan dosa yang telah ia lakukan. Dosa-dosa ini adalah beban berat (kotoran) yang memberatkan langkah menuju Allah. Oleh karena itu, tanjakan kedua adalah <strong>Tobat</strong>. Tobat bukan sekadar ucapan lisan "Astaghfirullah", melainkan sebuah revolusi mental dan spiritual yang melibatkan penyesalan mendalam, penghentian total dari maksiat, dan tekad bulat untuk tidak mengulanginya. Al-Ghazali menekankan urgensi tobat (fauriyah) karena menunda tobat adalah bahaya besar; kita tidak pernah tahu kapan ajal menjemput.
+                </p>
+                <p class="text-justify">
+                    Tobat berfungsi membersihkan hati yang hitam karena noda maksiat agar layak menerima cahaya hidayah. Jika dosa berkaitan dengan hak Allah (seperti shalat yang ditinggalkan), wajib diqadha. Jika berkaitan dengan hak manusia (Hablum Minannas), wajib meminta maaf dan mengembalikan haknya. Tanpa tobat yang nasuha (murni), ibadah seorang hamba akan terasa berat, hambar, dan sulit diterima karena ia menghadap Raja Diraja dalam keadaan kotor dan berlumuran najis dosa.
+                </p>`,
+                quotes: [
+                    {a: "التَّوْبَةُ هِيَ النَّدَمُ", t: "Inti tobat adalah penyesalan."},
+                    {a: "لَا تَقْطَعُ عَقَبَةَ العِبَادَةِ إِلَّا بِالتَّوْبَةِ", t: "Kau takkan bisa menyeberangi tanjakan ibadah kecuali dengan tobat."},
+                    {a: "تَأْخِيرُ التَّوْبَةِ خَطَرٌ عَظِيمٌ", t: "Menunda tobat adalah bahaya besar."},
+                    {a: "الذُّنُوبُ سُمُومُ القُلُوبِ", t: "Dosa adalah racun bagi hati."},
+                    {a: "شُرُوطُ التَّوْبَةِ: الإِقْلَاعُ، وَالنَّدَمُ، وَالعَزْمُ", t: "Syarat: Berhenti, Menyesal, Bertekad tidak mengulang."},
+                    {a: "حُقُوقُ الآدَمِيِّينَ لَا تَسْقُطُ إِلَّا بِالاسْتِحْلَالِ", t: "Dosa sesama manusia tidak gugur kecuali dengan minta maaf."},
+                    {a: "التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لَا ذَنْبَ لَهُ", t: "Orang yang bertobat seperti orang tak berdosa."},
+                    {a: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ", t: "Allah mencintai orang yang bertobat."},
+                    {a: "لَا صَغِيرَةَ مَعَ الإِصْرَارِ", t: "Tidak ada dosa kecil jika terus dilakukan."},
+                    {a: "لَا كَبِيرَةَ مَعَ الاسْتِغْفَارِ", t: "Tidak ada dosa besar jika diiringi istighfar."},
+                    {a: "اسْتَصْغِرِ الذَّنْبَ تَعْظُمْ عِنْدَ اللهِ", t: "Anggaplah dosamu besar, maka Allah mengampuninya."},
+                    {a: "التَّوْبَةُ النَّصُوحُ تُنَقِّي الصَّحِيفَةَ", t: "Tobat Nasuha membersihkan catatan amal."},
+                    {a: "بَدِّلْ سَيِّئَاتِكَ حَسَنَاتٍ", t: "Dengan tobat, Allah ganti keburukan dengan kebaikan."},
+                    {a: "كُلُّ ابْنِ آدَمَ خَطَّاءٌ", t: "Setiap manusia bersalah, sebaik-baiknya adalah yang bertobat."},
+                    {a: "التَّوْبَةُ وَاجِبَةٌ عَلَى الفَوْرِ", t: "Tobat itu wajib segera, haram ditunda."},
+                    {a: "عَلَامَةُ قَبُولِ التَّوْبَةِ تَبَدُّلُ الحَالِ", t: "Tanda tobat diterima adalah berubahnya perilaku menjadi lebih baik."},
+                    {a: "لَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ", t: "Jangan putus asa dari rahmat Allah."},
+                    {a: "مَنْ لَمْ يَتُبْ فَأُولَئِكَ هُمُ الظَّالِمُونَ", t: "Siapa tidak bertobat, mereka orang zalim."},
+                    {a: "ذِكْرُ الذَّنْبِ بَعْدَ التَّوْبَةِ دَوَاءٌ", t: "Mengingat dosa setelah tobat adalah obat agar tidak sombong."},
+                    {a: "التَّوْبَةُ مِفْتَاحُ بَابِ الوُصُولِ", t: "Tobat adalah kunci pintu sampai kepada Allah."}
+                ],
+                dalil: [
+                    {src: "QS. At-Tahrim: 8", txt: "تُوبُوا إِلَى اللَّهِ تَوْبَةً نَصُوحًا", tr: "Bertobatlah kamu kepada Allah dengan tobat yang semurni-murninya."},
+                    {src: "QS. Al-Baqarah: 222", txt: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ", tr: "Sesungguhnya Allah menyukai orang-orang yang bertobat."},
+                    {src: "Hadits", txt: "النَّدَمُ تَوْبَةٌ", tr: "Penyesalan itu adalah tobat."},
+                    {src: "Hadits", txt: "كُلُّ بَنِي آدَمَ خَطَّاءٌ", tr: "Setiap anak Adam pasti berbuat salah."},
+                    {src: "Atsar", txt: "حاسبوا أنفسكم قبل أن تحاسبوا", tr: "Hisablah dirimu sebelum engkau dihisab."}
+                ],
+                enrich: [
+                    {t: "Habit Loop Breaking", d: "Tobat memutus siklus kebiasaan buruk (Cue-Routine-Reward) di otak."},
+                    {t: "Cognitive Dissonance", d: "Tobat menyelesaikan konflik batin antara nilai diri dan perilaku dosa."},
+                    {t: "Zeigarnik Effect", d: "Dosa yang belum tuntas (ditobati) membebani pikiran bawah sadar."},
+                    {t: "Emotional Catharsis", d: "Menangis saat tobat melepaskan hormon stres dan memberi rasa lega."},
+                    {t: "Growth Mindset", d: "Meyakini bahwa diri bisa berubah dari pendosa menjadi lebih baik."}
+                ]
+            },
+            aqabah3: {
+                title: "Aqabah 3: Awa'iq (Penghalang)",
+                desc: `
+                <p class="mb-4 text-justify">
+                    Setelah bersih dari dosa, seorang salik akan menghadapi empat musuh besar yang menghalangi perjalanan (Awa'iq). Musuh pertama adalah <strong>Dunia</strong>, yang menipu dengan kemewahannya; solusinya adalah Zuhud (mengambil sekadar kebutuhan dan hati tidak terikat). Musuh kedua adalah <strong>Makhluk (Manusia)</strong>, yang sering menyibukkan dan memalingkan hati dari Allah; solusinya adalah 'Uzlah (mengasingkan diri dari keburukan mereka, memilih pergaulan yang baik).
+                </p>
+                <p class="text-justify">
+                    Musuh ketiga adalah <strong>Setan</strong>, musuh yang nyata dan tak pernah tidur; solusinya adalah memeranginya dengan ta'awudz dan menyelisihi ajakannya. Musuh keempat dan yang paling berbahaya adalah <strong>Hawa Nafsu</strong> sendiri yang ada di dalam diri; solusinya adalah Qahr (mengekang) dengan taqwa dan mujahadah. Keempat penghalang ini harus disingkirkan atau dikendalikan. Jika tidak, energi ibadah akan habis hanya untuk meladeni gangguan mereka, sehingga tujuan utama untuk sampai kepada Allah tidak akan pernah tercapai.
+                </p>`,
+                quotes: [
+                    {a: "الدُّنْيَا عَدُوَّةُ اللهِ", t: "Dunia adalah musuh Allah (memutus hubungan hamba dengan-Nya)."},
+                    {a: "عِلَاجُ الدُّنْيَا بِالزُّهْدِ", t: "Obat dunia adalah Zuhud."},
+                    {a: "الخَلْقُ يَشْغَلُونَكَ عَنِ الخَالِقِ", t: "Makhluk menyibukkanmu dari Sang Pencipta."},
+                    {a: "عِلَاجُ الخَلْقِ بِالعُزْلَةِ", t: "Obat menghadapi manusia adalah 'Uzlah (menjaga jarak)."},
+                    {a: "الشَّيْطَانُ عَدُوٌّ مُبِينٌ", t: "Setan adalah musuh nyata."},
+                    {a: "حَارِبِ الشَّيْطَانَ وَلَا تُصَالِحْهُ", t: "Perangilah setan, jangan berdamai dengannya."},
+                    {a: "النَّفْسُ أَعْدَى أَعْدَائِكَ", t: "Musuh terbesarmu adalah nafsumu sendiri."},
+                    {a: "عِلَاجُ النَّفْسِ بِالقَهْرِ", t: "Obat nafsu adalah dengan mengekangnya."},
+                    {a: "حُبُّ الدُّنْيَا رَأْسُ كُلِّ خَطِيئَةٍ", t: "Cinta dunia pangkal segala kesalahan."},
+                    {a: "الزُّهْدُ هُوَ فَرَاغُ القَلْبِ", t: "Zuhud adalah kosongnya hati dari dunia (bukan kosongnya tangan)."},
+                    {a: "العُزْلَةُ سَلَامَةٌ", t: "Uzlah adalah keselamatan di zaman fitnah."},
+                    {a: "كَيْدُ الشَّيْطَانِ ضَعِيفٌ", t: "Tipu daya setan itu lemah bagi yang ikhlas."},
+                    {a: "النَّفْسُ أَمَّارَةٌ بِالسُّوءِ", t: "Nafsu selalu menyuruh kejahatan."},
+                    {a: "خَالِفْ هَوَاكَ تَسْلَمْ", t: "Selisihilah nafsumu, kau akan selamat."},
+                    {a: "لَا تَغْتَرَّ بِزَهْرَةِ الدُّنْيَا", t: "Jangan tertipu bunga dunia."},
+                    {a: "صُحْبَةُ الأَشْرَارِ تُورِثُ سُوءَ الظَّنِّ", t: "Berteman orang jahat mewariskan prasangka buruk."},
+                    {a: "الشَّيْطَانُ يَجْرِي مَجْرَى الدَّمِ", t: "Setan mengalir di pembuluh darah."},
+                    {a: "أَعْظَمُ الجِهَادِ جِهَادُ النَّفْسِ", t: "Jihad terbesar adalah melawan nafsu."},
+                    {a: "مَنْ تَرَكَ شَيْئًا لِلهِ عَوَّضَهُ اللهُ", t: "Siapa meninggalkan sesuatu karena Allah, Allah akan ganti yang lebih baik."},
+                    {a: "السَّلَامَةُ فِي الاِبْتِعَادِ", t: "Keselamatan ada pada menjauhi syubhat."}
+                ],
+                dalil: [
+                    {src: "QS. Fatir: 6", txt: "إِنَّ الشَّيْطَانَ لَكُمْ عَدُوٌّ فَاتَّخِذُوهُ عَدُوًّا", tr: "Sesungguhnya setan itu musuh bagimu, maka anggaplah ia musuh."},
+                    {src: "QS. Al-Hadid: 20", txt: "وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ", tr: "Kehidupan dunia tidak lain hanyalah kesenangan yang menipu."},
+                    {src: "Hadits", txt: "الدُّنْيَا سِجْنُ الْمُؤْمِنِ", tr: "Dunia adalah penjara bagi mukmin."},
+                    {src: "Hadits", txt: "المجاهد من جاهد نفسه", tr: "Mujahid adalah yang memerangi nafsunya."},
+                    {src: "Atsar", txt: "وحشية الناس", tr: "Merasa asing dari manusia (Uzlah) adalah ibadah orang shalih."}
+                ],
+                enrich: [
+                    {t: "Dopamine Detox", d: "Zuhud mirip dengan puasa dopamin untuk mengurangi ketergantungan pada kesenangan sesaat."},
+                    {t: "Social Psychology", d: "Pengaruh lingkungan (peer pressure) sangat kuat, memvalidasi konsep Uzlah."},
+                    {t: "Delayed Gratification", d: "Melawan nafsu melatih kemampuan menunda kepuasan untuk hasil jangka panjang."},
+                    {t: "Minimalism", d: "Gaya hidup minimalis modern sejalan dengan konsep Zuhud (hidup esensial)."},
+                    {t: "Self-Control", d: "Perang melawan setan/nafsu memperkuat Prefrontal Cortex (pusat kendali otak)."}
+                ]
+            },
+            aqabah4: {
+                title: "Aqabah 4: Awaridh (Kendala)",
+                desc: `
+                <p class="mb-4 text-justify">
+                    Jika Awa'iq adalah musuh yang aktif menyerang, maka Awaridh adalah kendala atau rintangan yang datang secara insidental dan tak terduga, yang bisa melemahkan semangat ibadah. Ada empat jenis kendala utama: <strong>Kekhawatiran Rezeki</strong>, yang solusinya adalah Tawakal penuh kepada Allah sang Pemberi Rezeki; <strong>Khatir (Gangguan Pikiran/Was-was)</strong> tentang masa depan, yang solusinya adalah Tafwidh (menyerahkan urusan kepada Allah).
+                </p>
+                <p class="text-justify">
+                    Kendala ketiga adalah <strong>Qadha (Takdir)</strong> yang tidak sesuai harapan (pahit), yang solusinya adalah Ridha dan menerima dengan lapang dada; dan keempat adalah <strong>Musibah/Kesulitan</strong>, yang solusinya adalah Sabar. Tanpa empat senjata ini (Tawakal, Tafwidh, Ridha, Sabar), seorang hamba akan mudah stres, cemas, dan putus asa di tengah jalan, sehingga ibadahnya menjadi tidak khusyuk atau bahkan terhenti sama sekali.
+                </p>`,
+                quotes: [
+                    {a: "عِلَاجُ هَمِّ الرِّزْقِ بِالتَّوَكُّلِ", t: "Obat cemas rezeki adalah Tawakal."},
+                    {a: "الرِّزْقُ مَقْسُومٌ", t: "Rezeki sudah dibagi, takkan tertukar."},
+                    {a: "عِلَاجُ الخَوَاطِرِ بِالتَّفْوِيضِ", t: "Obat kekhawatiran adalah Tafwidh (pasrah)."},
+                    {a: "عِلَاجُ القَضَاءِ بِالرِّضَا", t: "Obat takdir adalah Ridha."},
+                    {a: "عِلَاجُ المُصِيبَةِ بِالصَّبْرِ", t: "Obat musibah adalah Sabar."},
+                    {a: "مَنِ اعْتَمَدَ عَلَى اللهِ كَفَاهُ", t: "Siapa bersandar pada Allah, Dia cukupi."},
+                    {a: "لَوْ تَوَكَّلْتُمْ لَرَزَقَكُمْ", t: "Jika bertawakal, kalian diberi rezeki seperti burung."},
+                    {a: "مَا أَصَابَكَ لَمْ يَكُنْ لِيُخْطِئَكَ", t: "Apa yang menimpamu takkan meleset darimu."},
+                    {a: "الرِّضَا بَابُ اللهِ الأَعْظَمُ", t: "Ridha adalah pintu Allah yang agung."},
+                    {a: "الصَّبْرُ ضِيَاءٌ", t: "Sabar adalah cahaya yang panas (membakar dosa)."},
+                    {a: "إِنَّمَا الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى", t: "Sabar itu di benturan pertama."},
+                    {a: "لا تَدْبِيرَ مَعَ تَقْدِيرِ اللهِ", t: "Tak ada guna rencana melawan takdir."},
+                    {a: "خِيَرَةُ اللهِ خَيْرٌ", t: "Pilihan Allah lebih baik dari pilihanmu."},
+                    {a: "مَن سَخِطَ فَلَهُ السَّخَطُ", t: "Siapa murka pada takdir, ia dapat murka Allah."},
+                    {a: "أَمْرُ الْمُؤْمِنِ كُلُّهُ خَيْرٌ", t: "Urusan mukmin semua baik."},
+                    {a: "التَّفْوِيضُ يُورِثُ السَّكِينَةَ", t: "Tafwidh mewariskan ketenangan."},
+                    {a: "لَا تَحْمِلْ هَمَّ الرِّزْقِ", t: "Jangan pikul beban rezeki, itu urusan Allah."},
+                    {a: "جُفَّتِ الأَقْلَامُ", t: "Pena telah kering (takdir sudah tertulis)."},
+                    {a: "انْتِظَارُ الفَرَجِ عِبَادَةٌ", t: "Menunggu jalan keluar adalah ibadah."},
+                    {a: "وَبَشِّرِ الصَّابِرِينَ", t: "Berilah kabar gembira pada orang sabar."}
+                ],
+                dalil: [
+                    {src: "QS. At-Talaq: 3", txt: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", tr: "Dan barangsiapa yang bertawakal kepada Allah niscaya Allah akan mencukupkan (keperluan)nya."},
+                    {src: "QS. Al-Baqarah: 155", txt: "وَبَشِّرِ الصَّابِرِينَ", tr: "Dan berikanlah berita gembira kepada orang-orang yang sabar."},
+                    {src: "Hadits", txt: "لَوْ أَنَّكُمْ تَتَوَكَّلُونَ عَلَى اللهِ", tr: "Seandainya kalian bertawakal dengan benar, niscaya diberi rezeki seperti burung."},
+                    {src: "Hadits", txt: "عَجَبًا لأَمْرِ الْمُؤْمِنِ", tr: "Sungguh menakjubkan urusan orang mukmin (selalu untung)."},
+                    {src: "Atsar", txt: "ما كتب لك سوف يأتيك", tr: "Apa yang ditulis untukmu pasti akan mendatangimu."}
+                ],
+                enrich: [
+                    {t: "Stoicism", d: "Ridha mirip dengan konsep Amor Fati (mencintai takdir) dalam Stoikisme."},
+                    {t: "Locus of Control", d: "Tawakal memindahkan beban dari internal ke external locus (Tuhan), mengurangi stres."},
+                    {t: "Resilience", d: "Sabar adalah bentuk resiliensi (ketahanan mental) menghadapi trauma."},
+                    {t: "Anxiety Management", d: "Tafwidh mengurangi overthinking dan Generalized Anxiety Disorder (GAD)."},
+                    {t: "Acceptance", d: "Penerimaan radikal (Radical Acceptance) adalah kunci terapi kesehatan mental."}
+                ]
+            },
+            aqabah5: {
+                title: "Aqabah 5: Bawa'its (Pendorong)",
+                desc: `
+                <p class="mb-4 text-justify">
+                    Di tengah perjalanan panjang, seringkali muncul rasa malas, bosan (futur), atau bahkan putus asa karena merasa dosa terlalu banyak. Di sinilah diperlukan Bawa'its (Pendorong/Motivasi). Al-Ghazali menjelaskan dua sayap utama yang harus seimbang: <strong>Khauf (Rasa Takut)</strong> dan <strong>Raja' (Harapan)</strong>. Khauf berfungsi sebagai "cambuk" yang mencegah diri dari maksiat karena takut akan azab neraka, sedangkan Raja' berfungsi sebagai "penuntun" yang memberi semangat beramal karena mengharap rahmat dan surga Allah.
+                </p>
+                <p class="text-justify">
+                    Ketimpangan antara keduanya berbahaya. Jika hanya ada Khauf tanpa Raja', seseorang akan putus asa dari rahmat Allah (depresi spiritual). Sebaliknya, jika hanya ada Raja' tanpa Khauf, seseorang akan merasa aman dari makar Allah dan meremehkan dosa (arogan). Keseimbangan keduanya menjaga stabilitas emosi dan konsistensi (istiqamah) dalam beribadah hingga akhir hayat.
+                </p>`,
+                quotes: [
+                    {a: "الخَوْفُ وَالرَّجَاءُ كَجَنَاحَيِ الطَّائِرِ", t: "Takut dan Harap seperti dua sayap burung."},
+                    {a: "الخَوْفُ سَوْطُ اللهِ", t: "Takut adalah cambuk Allah."},
+                    {a: "الرَّجَاءُ قَائِدٌ، وَالخَوْفُ سَائِقٌ", t: "Harap menuntun, Takut menggiring."},
+                    {a: "الأَمْنُ وَالْيَأْسُ سَبَبَا الْهَلَاكِ", t: "Merasa aman dan putus asa adalah dua kebinasaan."},
+                    {a: "الخَوْفُ يَمْنَعُ مِنَ المَعَاصِي", t: "Takut mencegah maksiat."},
+                    {a: "الرَّجَاءُ يَبْعَثُ عَلَى الطَّاعَاتِ", t: "Harap membangkitkan semangat taat."},
+                    {a: "رَأْسُ الحِكْمَةِ مَخَافَةُ اللهِ", t: "Pangkal hikmah adalah takut Allah."},
+                    {a: "مَنْ خَافَ أَدْلَجَ", t: "Siapa takut, ia berjalan di awal malam (segera amal)."},
+                    {a: "لَا يَيْأَسُ إِلَّا الْكَافِرُونَ", t: "Tak putus asa kecuali kafir."},
+                    {a: "لَا يَأْمَنُ إِلَّا الْخَاسِرُونَ", t: "Tak merasa aman kecuali merugi."},
+                    {a: "الخَوْفُ لَا يَحْجِزُ لَا عِبْرَةَ بِهِ", t: "Takut yang tak mencegah maksiat itu palsu."},
+                    {a: "الرَّجَاءُ بِلَا عَمَلٍ غُرُورٌ", t: "Harap tanpa amal adalah tipuan."},
+                    {a: "غَلِّبِ الخَوْفَ فِي الصِّحَّةِ", t: "Menangkan takut saat sehat."},
+                    {a: "غَلِّبِ الرَّجَاءَ عِنْدَ المَوْتِ", t: "Menangkan harap saat mati."},
+                    {a: "عَيْنٌ بَكَتْ مِنْ خَشْيَةِ اللهِ", t: "Mata yang menangis karena takut takkan disentuh api."},
+                    {a: "أَنَا عِنْدَ ظَنِّ عَبْدِي بِي", t: "Aku sesuai prasangka hamba-Ku."},
+                    {a: "لَوْ يَعْلَمُ المُؤْمِنُ العُقُوبَةَ", t: "Jika mukmin tahu siksa, tak ada yang harap surga."},
+                    {a: "وَلَوْ يَعْلَمُ الكَافِرُ الرَّحْمَةَ", t: "Jika kafir tahu rahmat, tak ada yang putus asa."},
+                    {a: "الخَوْفُ يَحْرِقُ الشَّهَوَاتِ", t: "Takut membakar syahwat."},
+                    {a: "الرَّجَاءُ يُهَوِّنُ الطَّاعَاتِ", t: "Harapan meringankan ibadah."}
+                ],
+                dalil: [
+                    {src: "QS. As-Sajdah: 16", txt: "يَدْعُونَ رَبَّهُمْ خَوْفًا وَطَمَعًا", tr: "Mereka berdoa kepada Tuhannya dengan rasa takut dan harap."},
+                    {src: "QS. Al-Hijr: 49-50", txt: "نَبِّئْ عِبَادِي أَنِّي أَنَا الْغَفُورُ الرَّحِيمُ", tr: "Kabarkan hamba-Ku, Aku Maha Pengampun, tapi azab-Ku pedih."},
+                    {src: "Hadits Qudsi", txt: "أَنَا عِنْدَ ظَنِّ عَبْدِي بِي", tr: "Aku sesuai prasangka hamba-Ku kepada-Ku."},
+                    {src: "Hadits", txt: "عينان لا تمسهما النار", tr: "Dua mata yang tak tersentuh api neraka (salah satunya yang menangis karena takut)."},
+                    {src: "Atsar", txt: "لو وزن خوف المؤمن ورجاؤه لاعتدلا", tr: "Jika ditimbang takut dan harap mukmin, niscaya seimbang."}
+                ],
+                enrich: [
+                    {t: "Reward & Punishment", d: "Prinsip dasar psikologi perilaku: hukuman mencegah buruk, hadiah memacu baik."},
+                    {t: "Dopamine System", d: "Raja' (Harapan) mengaktifkan sistem dopamin, memberi energi mengejar tujuan."},
+                    {t: "Amygdala", d: "Khauf (Takut) mengaktifkan kewaspadaan otak terhadap bahaya dosa."},
+                    {t: "Optimisme Realistis", d: "Raja' mencegah depresi, Khauf mencegah perilaku impulsif."},
+                    {t: "Emotional Balance", d: "Keseimbangan emosi (homeostasis) penting untuk konsistensi mental."}
+                ]
+            },
+            aqabah6: {
+                title: "Aqabah 6: Qawadih (Perusak)",
+                desc: `
+                <p class="mb-4 text-justify">
+                    Ketika seorang hamba telah rajin beribadah, muncul bahaya baru yang mengancam kualitas dan penerimaan amal tersebut. Aqabah ini disebut Qawadih (Perusak), yang utamanya adalah <strong>Riya' (Pamer)</strong> dan <strong>'Ujub (Bangga Diri)</strong>. Riya' adalah beramal untuk mencari pujian manusia, yang merupakan syirik kecil dan menghapus pahala. Solusinya adalah Ikhlas (murnikan niat hanya untuk Allah).
+                </p>
+                <p class="text-justify">
+                    Adapun 'Ujub adalah merasa diri hebat dan suci atas amal yang dilakukan, melupakan bahwa kemampuan beramal itu sendiri adalah taufiq dan anugerah dari Allah. 'Ujub memakan kebaikan seperti api memakan kayu bakar. Solusinya adalah Dzikrul Minnah, yaitu selalu mengingat bahwa segala kebaikan berasal dari Allah, bukan dari kehebatan diri sendiri. Melewati aqabah ini memastikan amal yang dikerjakan selamat dari kerusakan dan diterima di sisi-Nya.
+                </p>`,
+                quotes: [
+                    {a: "الرِّيَاءُ هُوَ الشِّرْكُ الأَصْغَرُ", t: "Riya' adalah syirik kecil."},
+                    {a: "الرِّيَاءُ أَخْفَى مِنْ دَبِيْبِ النَّمْلِ", t: "Riya' lebih samar dari langkah semut."},
+                    {a: "العُجْبُ يَأْكُلُ الحَسَنَاتِ", t: "Ujub memakan kebaikan seperti api makan kayu."},
+                    {a: "عِلَاجُ الرِّيَاءِ بِالإِخْلَاصِ", t: "Obat riya' adalah ikhlas."},
+                    {a: "عِلَاجُ العُجْبِ بِمَعْرِفَةِ المِنَّةِ", t: "Obat ujub adalah sadar taufiq itu dari Allah."},
+                    {a: "كَتْمُ الحَسَنَاتِ كَكَتْمِ السَّيِّئَاتِ", t: "Sembunyikan kebaikan seperti menyembunyikan aib."},
+                    {a: "آفَةُ العِبَادَةِ رُؤْيَةُ العِبَادَةِ", t: "Bencana ibadah adalah merasa melihat ibadah itu."},
+                    {a: "الإِخْلَاصُ سِرٌّ", t: "Ikhlas adalah rahasia antara Allah dan hamba."},
+                    {a: "رِضَا النَّاسِ غَايَةٌ لَا تُدْرَكُ", t: "Ridha manusia tujuan yang tak tercapai."},
+                    {a: "مَنْ رَاءَى رَاءَى اللهُ بِهِ", t: "Siapa pamer, Allah pamerkan aibnya."},
+                    {a: "ثَلَاثُ مُهْلِكَاتٍ", t: "Tiga pembinasa: Kikir, Nafsu, Ujub."},
+                    {a: "لَا يَدْخُلُ الجَنَّةَ مُتَكَبِّرٌ", t: "Tak masuk surga orang sombong."},
+                    {a: "المُخْلِصُ مَنْ يَكْتُمُ حَسَنَاتِهِ", t: "Orang ikhlas menyembunyikan kebaikannya."},
+                    {a: "تَرْكُ العَمَلِ لِأَجْلِ النَّاسِ رِيَاءٌ", t: "Tinggalkan amal karena manusia itu Riya."},
+                    {a: "وَالعَمَلُ لِأَجْلِ النَّاسِ شِرْكٌ", t: "Beramal karena manusia itu Syirik."},
+                    {a: "الإِخْلَاصُ أَنْ يُعَافِيَكَ اللهُ مِنْهُمَا", t: "Ikhlas adalah selamat dari keduanya."},
+                    {a: "قُلْ إِنَّ صَلَاتِي ... لِلَّهِ", t: "Katakan shalatku untuk Allah."},
+                    {a: "لَوْلَا اللهُ مَا اهْتَدَيْنَا", t: "Jika bukan karena Allah, kita tak dapat petunjuk."},
+                    {a: "اسْتَوِ عِنْدَ الْمَدْحِ وَالذَّمِّ", t: "Jadilah datar saat dipuji atau dicela."},
+                    {a: "إِنَّمَا نُطْعِمُكُمْ لِوَجْهِ اللَّهِ", t: "Kami memberi karena Allah, tak harap balas."}
+                ],
+                dalil: [
+                    {src: "QS. Al-Ma'un: 4-6", txt: "الَّذِينَ هُمْ يُرَاءُونَ", tr: "Celakalah orang shalat yang riya (pamer)."},
+                    {src: "QS. Al-Kahfi: 110", txt: "وَلَا يُشْرِكْ بِعِبَادَةِ رَبِّهِ أَحَدًا", tr: "Janganlah mempersekutukan seorangpun dalam beribadah."},
+                    {src: "Hadits", txt: "أَخْوَفُ مَا أَخَافُ عَلَيْكُمُ الشِّرْكُ الأَصْغَرُ", tr: "Yang paling aku takutkan atas kalian adalah syirik kecil (Riya)."},
+                    {src: "Hadits", txt: "ثلاث مهلكات: ... وإعجاب المرء بنفسه", tr: "Tiga pembinasa: ... dan kekaguman seseorang pada dirinya sendiri."},
+                    {src: "Atsar", txt: "العمل لأجل الناس شرك", tr: "Beramal karena manusia adalah syirik."}
+                ],
+                enrich: [
+                    {t: "Spiritual Narcissism", d: "Ujub adalah narsisisme spiritual, merasa diri lebih suci dari orang lain."},
+                    {t: "Social Validation", d: "Riya didorong kebutuhan validasi eksternal (likes/pujian)."},
+                    {t: "Attribution Error", d: "Ujub terjadi karena salah atribusi: menganggap sukses dari diri, bukan dari Tuhan."},
+                    {t: "Integrity", d: "Ikhlas membangun integritas: perilaku sama saat sendiri maupun ramai."},
+                    {t: "Subconscious Mind", d: "Riya seringkali bawah sadar, perlu mindfulness untuk mendeteksinya."}
+                ]
+            },
+            aqabah7: {
+                title: "Aqabah 7: Puji & Syukur",
+                desc: `
+                <p class="mb-4 text-justify">
+                    Setelah hamba selamat melewati enam tanjakan sebelumnya dan berhasil melakukan ketaatan, ia sampai di lembah terakhir: <strong>Puji dan Syukur</strong>. Di sini, ia menyadari bahwa keselamatannya semata-mata karena pertolongan Allah, bukan kehebatannya. Maka, kewajiban terakhirnya adalah bersyukur. Syukur berfungsi ganda: sebagai "pengikat" (qaid) nikmat yang sudah ada agar tidak lepas, dan sebagai "pemburu" (shaid) nikmat yang belum ada agar datang (La'in syakartum la'azidannakum).
+                </p>
+                <p class="text-justify">
+                    Hakikat syukur bukan hanya ucapan lisan "Alhamdulillah", tetapi menggunakan setiap nikmat (mata, tangan, harta, waktu) untuk ketaatan kepada Sang Pemberi Nikmat. Lawan dari syukur adalah Kufur Nikmat, yang menyebabkan hilangnya nikmat dan datangnya azab. Puncak dari syukur adalah masuknya hamba ke dalam surga Allah dan ridha-Nya, mengakhiri perjalanan panjang mendaki menuju Tuhan Semesta Alam.
+                </p>`,
+                quotes: [
+                    {a: "الشُّكْرُ قَيْدُ النِّعَمِ", t: "Syukur pengikat nikmat yang ada."},
+                    {a: "وَصَيْدُ النِّعَمِ المَفْقُوْدَةِ", t: "Syukur pemburu nikmat yang belum ada."},
+                    {a: "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ", t: "Jika bersyukur, pasti Kutambah."},
+                    {a: "حَقِيْقَةُ الشُّكْرِ طَاعَةُ المُنْعِمِ", t: "Hakikat syukur adalah taat pada Pemberi Nikmat."},
+                    {a: "مَنْ لَمْ يَشْكُرِ القَلِيلَ", t: "Siapa tak syukuri yang sedikit, takkan syukuri yang banyak."},
+                    {a: "مَنْ لَمْ يَشْكُرِ النَّاسَ", t: "Siapa tak berterima kasih pada manusia, tak bersyukur pada Allah."},
+                    {a: "أَعْجَزُ النَّاسِ مَنْ قَصَّرَ فِي شُكْرِ", t: "Manusia terlemah adalah yang lalai bersyukur."},
+                    {a: "الشُّكْرُ بِالقَلْبِ وَاللِّسَانِ وَالجَوَارِحِ", t: "Syukur itu dengan hati, lisan, dan badan."},
+                    {a: "وَمَا بِكُم مِّن نِّعْمَةٍ فَمِنَ اللَّهِ", t: "Apa saja nikmat padamu, itu dari Allah."},
+                    {a: "تَمَامُ النِّعْمَةِ الفَوْزُ بِالجَنَّةِ", t: "Kesempurnaan nikmat adalah masuk Surga."},
+                    {a: "كُفْرُ النِّعْمَةِ زَوَالُهَا", t: "Kufur nikmat menyebabkan hilangnya nikmat."},
+                    {a: "قَلِيلٌ مِّنْ عِبَادِيَ الشَّكُورُ", t: "Sedikit hamba-Ku yang bersyukur."},
+                    {a: "الحَمْدُ لِلَّهِ رَأْسُ الشُّكْرِ", t: "Alhamdulillah adalah kepala syukur."},
+                    {a: "عَجَبًا لأَمْرِ الْمُؤْمِنِ", t: "Menakjubkan mukmin, jika dapat nikmat ia bersyukur."},
+                    {a: "النِّعْمَةُ وَحْشِيَّةٌ قَيِّدُوهَا", t: "Nikmat itu liar, ikatlah dengan syukur."},
+                    {a: "مَنْ لَمْ يَرَ نِعْمَةَ اللهِ إِلَّا فِي مَأْكَلِهِ", t: "Siapa anggap nikmat cuma makan, ia kurang ilmu."},
+                    {a: "التَّحَدُّثُ بِالنِّعْمَةِ شُكْرٌ", t: "Menyebut nikmat adalah syukur."},
+                    {a: "أَفَلَا أَكُونُ عَبْدًا شَكُورًا", t: "Tidakkah aku patut jadi hamba bersyukur? (Nabi SAW)."},
+                    {a: "الشُّكْرُ دَلِيلُ مَعْرِفَةِ المُنْعِمِ", t: "Syukur bukti mengenal Pemberi Nikmat."},
+                    {a: "آخِرُ دَعْوَاهُمْ الحَمْدُ لِلَّهِ", t: "Doa penghuni surga: Segala puji bagi Allah."}
+                ],
+                dalil: [
+                    {src: "QS. Ibrahim: 7", txt: "لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ", tr: "Sesungguhnya jika kamu bersyukur, pasti Kami akan menambah (nikmat) kepadamu."},
+                    {src: "QS. An-Nahl: 53", txt: "وَمَا بِكُم مِّن نِّعْمَةٍ فَمِنَ اللَّهِ", tr: "Dan apa saja nikmat yang ada pada kamu, maka dari Allah-lah (datangnya)."},
+                    {src: "Hadits", txt: "عَجَبًا لأَمْرِ الْمُؤْمِنِ ... شَكَرَ فَكَانَ خَيْرًا لَهُ", tr: "Jika mendapat kesenangan ia bersyukur, maka itu baik baginya."},
+                    {src: "Hadits", txt: "مَنْ لَمْ يَشْكُرِ النَّاسَ لَمْ يَشْكُرِ اللهَ", tr: "Barangsiapa tidak berterima kasih kepada manusia, dia tidak bersyukur kepada Allah."},
+                    {src: "Atsar", txt: "قيدوا النعم بالشكر", tr: "Ikatlah nikmat-nikmat itu dengan syukur."}
+                ],
+                enrich: [
+                    {t: "Mental Health", d: "Syukur meningkatkan kebahagiaan dan mengurangi depresi (Positive Psychology)."},
+                    {t: "Abundance Mindset", d: "Syukur mengubah fokus dari kekurangan (scarcity) ke kelimpahan."},
+                    {t: "Social Bonds", d: "Rasa terima kasih memperkuat hubungan sosial dan empati."},
+                    {t: "Physical Health", d: "Praktik syukur dikaitkan dengan imunitas tubuh dan kualitas tidur yang lebih baik."},
+                    {t: "Resilience", d: "Orang bersyukur lebih tangguh menghadapi trauma (melihat sisi positif)."}
+                ]
+            }
+        };
+
+        const quizQuestions = [
+            // AQABAH 1: ILMU (8 Soal)
+            { q: "Apa yang dimaksud dengan 'Aqabah' dalam kitab Minhajul 'Abidin?", options: ["Jalan tol", "Tanjakan/Rintangan yang sulit", "Lautan luas", "Taman yang indah"], ans: 1, hint: "Istilah ini menggambarkan kesulitan mendaki gunung." },
+            { q: "Mengapa Ilmu diletakkan sebagai Aqabah pertama?", options: ["Agar dikenal orang", "Karena ibadah tanpa ilmu tidak sah", "Agar mudah mencari rezeki", "Sebagai pelengkap ibadah"], ans: 1, hint: "Amal tanpa dasar seperti berjalan tanpa tahu arah." },
+            { q: "Ilmu apa yang fardhu 'ain (wajib) dipelajari di tahap awal?", options: ["Ilmu Kedokteran", "Ilmu Falak", "Ilmu Makrifatullah & Fiqih Ibadah", "Ilmu Nahwu Shorof"], ans: 2, hint: "Berkaitan dengan mengenal Tuhan dan cara menyembah-Nya." },
+            { q: "Apa hubungan ilmu dan amal menurut Al-Ghazali?", options: ["Ilmu adalah musuh amal", "Ilmu adalah pemimpin amal", "Amal lebih penting dari ilmu", "Ilmu dan amal tidak berhubungan"], ans: 1, hint: "Imam dan Makmum." },
+            { q: "Apa bahaya beribadah tanpa ilmu?", options: ["Pahala berkurang", "Ibadah menjadi lama", "Kerusakan lebih banyak dari kebaikan", "Tidak disukai manusia"], ans: 2, hint: "Bayangkan dokter yang mengoperasi tanpa ilmu medis." },
+            { q: "Siapakah yang disebut Al-Ghazali sebagai orang yang berjalan bukan di jalan yang benar?", options: ["Orang miskin", "Orang sakit", "Penguasa zalim", "Orang yang beramal dalam kebodohan"], ans: 3, hint: "Terkait dengan Aqabah Ilmu." },
+            { q: "Apa tujuan utama mempelajari ilmu dalam konteks kitab ini?", options: ["Menjadi ulama besar", "Mendebat orang lain", "Agar ibadah sah dan diterima", "Mencari kekayaan"], ans: 2, hint: "Fokus pada keselamatan akhirat." },
+            { q: "Kutipan 'Ilmu tanpa amal adalah gila' mengandung makna...", options: ["Amal tidak penting", "Ilmu saja sudah cukup", "Ilmu harus diaplikasikan agar tidak sia-sia", "Orang gila punya ilmu"], ans: 2, hint: "Pohon tanpa buah." },
+
+            // AQABAH 2: TOBAT (7 Soal)
+            { q: "Apa syarat utama tobat nasuha?", options: ["Menangis seharian", "Sedekah harta", "Menyesal, berhenti, dan bertekad tidak mengulang", "Puasa 40 hari"], ans: 2, hint: "Melibatkan hati, fisik saat ini, dan niat masa depan." },
+            { q: "Mengapa menunda tobat itu berbahaya?", options: ["Karena nanti lupa caranya", "Karena kematian datang tiba-tiba", "Karena dosa menjadi mahal", "Karena orang lain akan tahu"], ans: 1, hint: "Kita tidak tahu kapan kontrak hidup habis." },
+            { q: "Apa yang harus dilakukan jika dosa berhubungan dengan hak sesama manusia?", options: ["Cukup istighfar", "Meminta maaf dan mengembalikan haknya", "Shalat tobat", "Berdoa di malam hari saja"], ans: 1, hint: "Allah tidak akan memaafkan hak hamba sebelum hamba itu memaafkan." },
+            { q: "Dosa diibaratkan Al-Ghazali sebagai apa bagi hati?", options: ["Hiasan", "Penenang", "Racun", "Obat"], ans: 2, hint: "Sesuatu yang mematikan fungsi hati." },
+            { q: "Apa sebutan bagi orang yang tidak bertobat?", options: ["Orang bodoh", "Orang zalim", "Orang miskin", "Orang lemah"], ans: 1, hint: "Disebutkan dalam Al-Quran surat Al-Hujurat/Tawbah." },
+            { q: "Kapan waktu tobat yang paling tepat?", options: ["Saat tua", "Saat sakit", "Segera (Seketika itu juga)", "Bulan Ramadhan saja"], ans: 2, hint: "Jangan menunda." },
+            { q: "Istilah 'Noda Hitam' pada hati muncul akibat...", options: ["Makanan haram", "Dosa yang dilakukan", "Kurang tidur", "Banyak bicara"], ans: 1, hint: "Setiap dosa menorehkan satu titik." },
+
+            // AQABAH 3: AWA'IQ (7 Soal)
+            { q: "Ada berapa penghalang utama (Awa'iq) dalam ibadah?", options: ["3", "4", "5", "7"], ans: 1, hint: "Dunia, Makhluk, Setan, Nafsu." },
+            { q: "Apa obat untuk menghadapi godaan 'Dunia'?", options: ["Uzlah", "Tawakal", "Zuhud", "Sabar"], ans: 2, hint: "Mengambil sekadar kebutuhan, hati tidak terikat." },
+            { q: "Apa obat untuk menghadapi gangguan 'Makhluk' (Manusia)?", options: ["Zuhud", "Uzlah (Mengasingkan diri)", "Berdebat", "Memusuhi"], ans: 1, hint: "Menjauh dari keramaian yang melalaikan." },
+            { q: "Siapakah musuh yang paling berbahaya menurut Al-Ghazali?", options: ["Orang kafir", "Setan", "Nafsu sendiri", "Teman yang jahat"], ans: 2, hint: "Musuh dalam selimut." },
+            { q: "Bagaimana cara melawan Setan?", options: ["Dengan pedang", "Dengan taawudz dan menyelisihi ajakannya", "Dengan tidur", "Dengan berdiskusi"], ans: 1, hint: "Setan mengajak ke kiri, kita ke kanan." },
+            { q: "Apa arti Uzlah?", options: ["Pergi ke gunung", "Mengasingkan diri dari keburukan manusia", "Tidur di masjid", "Tidak mau bicara"], ans: 1, hint: "Social distancing dari maksiat." },
+            { q: "Kenapa dunia disebut penipu?", options: ["Karena palsu", "Karena terlihat indah tapi fana", "Karena mahal", "Karena sulit didapat"], ans: 1, hint: "Seperti fatamorgana." },
+
+            // AQABAH 4: AWARIDH (7 Soal)
+            { q: "Apa solusi untuk kendala 'Kekhawatiran Rezeki'?", options: ["Bekerja 24 jam", "Tawakal", "Meminta sumbangan", "Mencuri"], ans: 1, hint: "Berserah diri setelah berusaha." },
+            { q: "Apa solusi untuk menghadapi 'Musibah'?", options: ["Sabar", "Marah", "Mengeluh", "Putus asa"], ans: 0, hint: "Menahan diri dari keluh kesah." },
+            { q: "Apa yang dimaksud dengan Tafwidh?", options: ["Menyerahkan urusan (bahaya) kepada Allah", "Mencari jabatan", "Menolak takdir", "Berdoa minta kaya"], ans: 0, hint: "Obat bagi rasa takut dan khatir." },
+            { q: "Bagaimana sikap terhadap Qadha (Ketentuan Allah)?", options: ["Protes", "Ridha", "Acuh tak acuh", "Menyesal"], ans: 1, hint: "Hati menerima dengan lapang dada." },
+            { q: "Apa beda Awa'iq dan Awaridh?", options: ["Sama saja", "Awa'iq itu penghalang tetap, Awaridh itu kendala mendadak", "Awa'iq mudah, Awaridh sulit", "Awaridh itu manusia"], ans: 1, hint: "Awa'iq itu musuh, Awaridh itu kejadian." },
+            { q: "Tawakal tempatnya di...", options: ["Lisan", "Tangan", "Hati", "Kaki"], ans: 2, hint: "Keyakinan penuh." },
+            { q: "Sabar itu menahan diri dari...", options: ["Makan", "Minum", "Keluh kesah dan amarah", "Tidur"], ans: 2, hint: "Terkait emosi saat musibah." },
+
+            // AQABAH 5: BAWA'ITS (7 Soal)
+            { q: "Dua sayap pendorong ibadah adalah...", options: ["Uang dan Jabatan", "Khauf (Takut) dan Raja' (Harap)", "Cinta dan Benci", "Ilmu dan Amal"], ans: 1, hint: "Takut neraka, harap surga." },
+            { q: "Jika hanya memiliki rasa 'Harap' tanpa 'Takut', seseorang akan...", options: ["Putus asa", "Merasa aman dari makar Allah (meremehkan dosa)", "Semakin rajin", "Menjadi sufi"], ans: 1, hint: "Terlalu santai." },
+            { q: "Jika hanya memiliki rasa 'Takut' tanpa 'Harap', seseorang akan...", options: ["Putus asa dari rahmat Allah", "Sombong", "Bahagia", "Tenang"], ans: 0, hint: "Depresi spiritual." },
+            { q: "Khauf berfungsi sebagai...", options: ["Penuntun", "Pecut/Cambuk pendorong", "Rem", "Bahan bakar"], ans: 1, hint: "Menggiring agar tidak lambat." },
+            { q: "Raja' (Harapan) berfungsi untuk...", options: ["Mencegah maksiat", "Membuat malas", "Meningkatkan semangat taat", "Membuat takut"], ans: 2, hint: "Mengingat janji surga membuat ibadah ringan." },
+            { q: "Keseimbangan Khauf dan Raja ibarat...", options: ["Dua tangan", "Dua kaki", "Dua sayap burung", "Dua mata"], ans: 2, hint: "Agar bisa terbang lurus." },
+            { q: "Khauf mencegah dari...", options: ["Taat", "Maksiat", "Tidur", "Makan"], ans: 1, hint: "Rem dosa." },
+
+            // AQABAH 6: QAWADIH (7 Soal)
+            { q: "Apa dua penyakit utama perusak amal?", options: ["Kikir dan Boros", "Riya' dan 'Ujub", "Marah dan Dendam", "Malas dan Bodoh"], ans: 1, hint: "Ingin dilihat orang dan kagum diri sendiri." },
+            { q: "Riya' termasuk dalam kategori...", options: ["Dosa kecil", "Syirik Asghar (Kecil)", "Syirik Besar", "Makruh"], ans: 1, hint: "Menyekutukan Allah dalam niat." },
+            { q: "'Ujub adalah...", options: ["Ingin dipuji orang", "Merasa diri hebat/suci", "Iri hati", "Suka pamer harta"], ans: 1, hint: "Narsisisme spiritual." },
+            { q: "Apa obat untuk Riya'?", options: ["Ikhlas dan menyembunyikan amal", "Beramal di depan umum", "Berhenti beramal", "Meminta pujian"], ans: 0, hint: "Seperti tangan kanan memberi, tangan kiri tak tahu." },
+            { q: "Apa obat untuk 'Ujub?", options: ["Mengingat dosa orang lain", "Menyadari taufiq itu anugerah Allah", "Membandingkan diri", "Lupa diri"], ans: 1, hint: "La haula wala quwwata illa billah." },
+            { q: "Riya' lebih samar dari...", options: ["Gajah", "Semut hitam di batu hitam", "Kucing", "Nyamuk"], ans: 1, hint: "Sangat sulit dideteksi." },
+            { q: "Ujub memakan kebaikan seperti...", options: ["Air memadamkan api", "Api memakan kayu bakar", "Singa memakan rusa", "Rayap memakan kayu"], ans: 1, hint: "Habis tak bersisa." },
+
+            // AQABAH 7: SYUKUR & UMUM (7 Soal)
+            { q: "Mengapa Syukur diletakkan di akhir?", options: ["Karena paling mudah", "Karena menjaga nikmat yang telah diraih", "Tidak penting", "Hanya pelengkap"], ans: 1, hint: "Mengikat hasil panen." },
+            { q: "Hakikat Syukur adalah...", options: ["Mengucap Alhamdulillah", "Menggunakan nikmat untuk ketaatan", "Membagi harta", "Tersenyum"], ans: 1, hint: "Aksi nyata sesuai tujuan pemberian." },
+            { q: "Apa lawan dari Syukur?", options: ["Sabar", "Kufur Nikmat", "Iman", "Ikhlas"], ans: 1, hint: "Mengingkari." },
+            { q: "Apa janji Allah bagi yang bersyukur?", options: ["Ditambah nikmatnya", "Dikurangi", "Dibiarkan", "Diuji"], ans: 0, hint: "La in syakartum..." },
+            { q: "Kitab Minhajul 'Abidin adalah karya...", options: ["Pertama Al-Ghazali", "Pertengahan", "Terakhir (Wasiat)", "Bukan karya beliau"], ans: 2, hint: "Ditulis menjelang wafat." },
+            { q: "Berapa jumlah Aqabah dalam kitab ini?", options: ["5", "6", "7", "9"], ans: 2, hint: "Angka ganjil." },
+            { q: "Apa tujuan akhir dari menempuh 7 Aqabah ini?", options: ["Kekayaan", "Jabatan", "Surga dan Ridha Allah", "Ilmu sakti"], ans: 2, hint: "Jannah." }
+        ];
+
+        // --- APPS LOGIC ---
+        
+        // Global Functions
+        window.toggleSidebar = function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.toggle('hidden');
+            overlay.classList.toggle('hidden');
+        }
+
+        window.renderContent = function(key) {
+            const contentDiv = document.getElementById('main-content');
+            const titleEl = document.getElementById('page-title');
+            
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active-nav'));
+            const navId = 'nav-' + key;
+            const navEl = document.getElementById(navId);
+            if(navEl) navEl.classList.add('active-nav');
+
+            const data = contentDB[key];
+            if(data) {
+                if(titleEl) titleEl.textContent = data.title;
+                
+                if(key.startsWith('aqabah')) {
+                    let html = `
+                        <div class="max-w-5xl mx-auto fade-in space-y-8">
+                            <div class="bg-white p-6 rounded-xl border-l-4 border-emerald-600 shadow-sm">
+                                <h3 class="font-bold text-xl text-slate-800 mb-2">Ringkasan</h3>
+                                <div class="text-slate-600">${data.desc}</div>
+                            </div>
+
+                            <!-- Quotes Section -->
+                            <div>
+                                <h3 class="font-bold text-emerald-800 text-lg mb-4 flex items-center gap-2">
+                                    <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center"><i class="fa-solid fa-quote-right text-sm"></i></span>
+                                    Intisari & Kutipan Penting (20 Poin)
+                                </h3>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    ${data.quotes.map((q, i) => `
+                                        <div class="content-card p-4 hover:shadow-md transition border-l-4 border-l-amber-400">
+                                            <div class="flex justify-between items-start mb-2">
+                                                <span class="text-xs font-bold text-amber-500">#${i+1}</span>
+                                            </div>
+                                            <p class="arabic-text text-right mb-2 text-lg">${q.a}</p>
+                                            <p class="text-sm text-slate-600 border-t pt-2 mt-2">${q.t}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <!-- Dalil Section -->
+                                <div>
+                                    <h3 class="font-bold text-emerald-800 text-lg mb-4 flex items-center gap-2">
+                                        <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center"><i class="fa-solid fa-book-quran text-sm"></i></span>
+                                        Dalil Pendukung
+                                    </h3>
+                                    <div class="space-y-4">
+                                        ${data.dalil.map(d => `
+                                            <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                                                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded mb-2 inline-block">${d.src}</span>
+                                                <p class="arabic-text text-right mb-1 text-base">${d.txt}</p>
+                                                <p class="text-sm text-slate-600 italic">"${d.tr}"</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- Enrichment Section -->
+                                <div>
+                                    <h3 class="font-bold text-emerald-800 text-lg mb-4 flex items-center gap-2">
+                                        <span class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center"><i class="fa-solid fa-microscope text-sm text-blue-600"></i></span>
+                                        Pengayaan Ilmiah
+                                    </h3>
+                                    <div class="space-y-4">
+                                        ${data.enrich.map(e => `
+                                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                                <h4 class="font-bold text-slate-700 text-sm mb-1">${e.t}</h4>
+                                                <p class="text-sm text-slate-600">${e.d}</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    contentDiv.innerHTML = html;
+                } else {
+                    contentDiv.innerHTML = data.html;
+                }
+            }
+            
+            if(window.innerWidth < 768) toggleSidebar();
+        }
+
+        window.renderQuiz = function() {
+            const contentDiv = document.getElementById('main-content');
+            const titleEl = document.getElementById('page-title');
+            
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active-nav'));
+            document.getElementById('nav-quiz').classList.add('active-nav');
+            if(titleEl) titleEl.textContent = "Evaluasi Pemahaman";
+
+            let quizHTML = `
+                <div class="max-w-4xl mx-auto fade-in pb-10">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+                        <div class="flex justify-between items-center border-b pb-4 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-emerald-800">Ujian Kompetensi</h3>
+                                <p class="text-sm text-slate-500">Jawablah 50 pertanyaan berikut dengan jujur.</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Total Soal</span>
+                                <div class="text-3xl font-bold text-emerald-600">${quizQuestions.length}</div>
+                            </div>
+                        </div>
+
+                        <form id="quizForm" class="space-y-6">
+            `;
+
+            quizQuestions.forEach((item, index) => {
+                quizHTML += `
+                    <div class="p-5 rounded-lg border border-slate-200 bg-slate-50 transition hover:shadow-md" id="q-container-${index}">
+                        <div class="flex gap-3 mb-3">
+                            <span class="bg-emerald-600 text-white w-6 h-6 rounded flex-shrink-0 flex items-center justify-center text-xs font-bold mt-0.5">${index + 1}</span>
+                            <p class="font-medium text-slate-800 text-sm md:text-base">${item.q}</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-3 ml-9">
+                            ${item.options.map((opt, i) => `
+                                <label class="quiz-option flex items-center p-3 bg-white">
+                                    <input type="radio" name="q${index}" value="${i}" class="mr-3 h-4 w-4 text-emerald-600 focus:ring-emerald-500 accent-emerald-600">
+                                    <span class="text-sm text-slate-700">${opt}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                        <div class="ml-9 mt-2">
+                            <button type="button" onclick="showHint(${index})" class="text-xs text-emerald-600 hover:text-emerald-800 font-medium flex items-center gap-1">
+                                <i class="fa-regular fa-lightbulb"></i> Bantuan (Hint)
+                            </button>
+                            <p id="hint-${index}" class="hidden text-xs text-slate-600 bg-yellow-50 p-2 rounded mt-1 border border-yellow-200 italic">
+                                ${item.hint}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            quizHTML += `
+                        <div class="sticky bottom-4 bg-white/95 backdrop-blur p-4 rounded-xl shadow-lg border border-slate-200 flex justify-between items-center z-20">
+                            <span class="text-xs text-slate-500 italic" id="unanswered-count"></span>
+                            <button type="button" onclick="submitQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-6 rounded-lg shadow-md transition transform active:scale-95 text-sm">
+                                <i class="fa-solid fa-check-double mr-2"></i> Kumpulkan Jawaban
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Result Modal -->
+                    <div id="result-area" class="hidden mt-8 p-8 bg-white rounded-xl shadow-2xl border-t-4 border-emerald-500 text-center animate-bounce-in">
+                        <div id="score-icon" class="text-5xl mb-4 text-emerald-500"></div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-1">Hasil Evaluasi</h3>
+                        <p class="text-slate-500 mb-6 text-sm">Pencapaian Anda dalam memahami kitab</p>
+                        
+                        <div class="text-6xl font-bold text-emerald-600 mb-2" id="score-display">0</div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 mb-6 max-w-xs mx-auto overflow-hidden">
+                            <div id="score-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                        
+                        <div id="score-feedback" class="p-4 rounded-lg mb-6 text-sm"></div>
+                        
+                        <button onclick="renderQuiz()" class="bg-slate-800 text-white px-6 py-2 rounded-lg hover:bg-slate-900 text-sm">Ulangi Ujian</button>
+                    </div>
+                </div>
+            `;
+
+            contentDiv.innerHTML = quizHTML;
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const name = this.name;
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                        r.parentElement.classList.remove('quiz-selected');
+                    });
+                    this.parentElement.classList.add('quiz-selected');
+                });
+            });
+        }
+
+        window.showHint = function(index) {
+            document.getElementById(`hint-${index}`).classList.toggle('hidden');
+        }
+
+        window.submitQuiz = function() {
+            let score = 0;
+            let answered = 0;
+            const total = quizQuestions.length;
+
+            quizQuestions.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                const container = document.getElementById(`q-container-${index}`);
+                
+                // Clear previous styles
+                container.classList.remove('border-red-300', 'bg-red-50');
+                container.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct-answer', 'wrong-answer');
+                });
+
+                if (selected) {
+                    answered++;
+                    if (parseInt(selected.value) === item.ans) {
+                        score++;
+                        selected.parentElement.classList.add('correct-answer');
+                    } else {
+                        selected.parentElement.classList.add('wrong-answer');
+                        // Show correct
+                        const correctInput = document.querySelector(`input[name="q${index}"][value="${item.ans}"]`);
+                        if(correctInput) correctInput.parentElement.classList.add('correct-answer');
+                    }
+                } else {
+                    container.classList.add('border-red-300', 'bg-red-50');
+                }
+            });
+
+            if (answered < total) {
+                if(!confirm(`Anda baru menjawab ${answered} dari ${total} soal. Yakin ingin mengumpulkan?`)) return;
+            }
+
+            const finalScore = Math.round((score / total) * 100);
+            const resultArea = document.getElementById('result-area');
+            const scoreDisplay = document.getElementById('score-display');
+            const scoreFeedback = document.getElementById('score-feedback');
+            const scoreBar = document.getElementById('score-bar');
+            const scoreIcon = document.getElementById('score-icon');
+            const form = document.getElementById('quizForm');
+
+            form.classList.add('hidden');
+            resultArea.classList.remove('hidden');
+            
+            // Animate Score
+            let currentScore = 0;
+            const timer = setInterval(() => {
+                currentScore++;
+                scoreDisplay.textContent = currentScore;
+                scoreBar.style.width = `${currentScore}%`;
+                if (currentScore >= finalScore) clearInterval(timer);
+            }, 15);
+
+            if (finalScore >= 80) {
+                scoreIcon.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                scoreFeedback.innerHTML = "<strong>Mumtaz (Istimewa)!</strong><br>Anda telah memahami isi kitab dengan sangat baik.";
+                scoreFeedback.className = "bg-emerald-50 text-emerald-800 border border-emerald-200 p-4 rounded-lg mb-6 text-sm";
+                scoreBar.className = "bg-emerald-500 h-full rounded-full transition-all duration-1000";
+            } else {
+                scoreIcon.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                scoreFeedback.innerHTML = "<strong>Jayyid (Cukup).</strong><br>Pemahaman Anda belum utuh (< 80). Silakan pelajari kembali materi (Muraja'ah).";
+                scoreFeedback.className = "bg-amber-50 text-amber-800 border border-amber-200 p-4 rounded-lg mb-6 text-sm";
+                scoreBar.className = "bg-amber-500 h-full rounded-full transition-all duration-1000";
+            }
+            
+            document.getElementById('main-content').scrollTop = 0;
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            renderContent('intro');
+        });
+    </script>
+</body>
+</html>
